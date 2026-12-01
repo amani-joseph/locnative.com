@@ -18,6 +18,7 @@
   "dependencies": {
     "@neondatabase/serverless": "^1.0.0",
     "dotenv": "catalog:",
+    "clivly": "^0.25.0",
     "drizzle-orm": "^0.44.0",
     "zod": "catalog:"
   },

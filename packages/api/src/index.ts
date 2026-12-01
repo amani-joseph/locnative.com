@@ -1,6 +1,7 @@
 export { reportUsageToStripe } from "./billing/meter-reporting.ts";
 export { getStripeClient, stripeCryptoProvider } from "./billing/stripe.ts";
 export { applyStripeEvent } from "./billing/stripe-sync.ts";
+export { reportWrites } from "./clivly.ts";
 export type { WaitUntil } from "./context.ts";
 export { createContext } from "./context.ts";
 export { db } from "./db.ts";

@@ -16,7 +16,7 @@
     "@locnative/env": "workspace:*",
     "@orpc/openapi": "catalog:",
     "@orpc/server": "catalog:",
-    "clivly": "^0.22.0",
+    "clivly": "^0.25.0",
     "drizzle-orm": "^0.44.0",
     "hono": "^4.10.4",
     "pmtiles": "^4.4.1",

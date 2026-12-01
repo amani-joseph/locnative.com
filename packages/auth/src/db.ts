@@ -1,11 +1,11 @@
-import { createDb, type Database } from "@locnative/database";
+import { createDb, type Database, trackWrites } from "@locnative/database";
 import { serverEnv } from "@locnative/env/server";
 
 let cachedDb: Database | undefined;
 
 function getDb(): Database {
 	if (!cachedDb) {
-		cachedDb = createDb(serverEnv.DATABASE_URL);
+		cachedDb = trackWrites(createDb(serverEnv.DATABASE_URL));
 	}
 	return cachedDb;
 }

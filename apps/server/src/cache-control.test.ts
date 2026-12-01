@@ -1,5 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { cacheControlForResponse } from "./index.ts";
+
+// Only the Workers runtime provides this module.
+vi.mock("cloudflare:workers", () => ({ waitUntil: vi.fn() }));
 
 /**
  * Guards the F6 cache-header split from the 2026-08-26 performance audit.

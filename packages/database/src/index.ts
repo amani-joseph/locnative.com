@@ -42,3 +42,4 @@ export {
 	users,
 	verifications,
 } from "./schema/index.ts";
+export { onWrites, type TrackedWrite, trackWrites } from "./tracked.ts";
