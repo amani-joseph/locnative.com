@@ -1,3 +1,4 @@
+import { waitUntil } from "cloudflare:workers";
 import {
 	applyStripeEvent,
 	appRouter,
@@ -6,10 +7,12 @@ import {
 	getStripeClient,
 	publicHttpRouter,
 	reportUsageToStripe,
+	reportWrites,
 	stripeCryptoProvider,
 	type WaitUntil,
 } from "@locnative/api";
 import { auth } from "@locnative/auth";
+import { onWrites } from "@locnative/database";
 import { serverEnv } from "@locnative/env/server";
 import { OpenAPIHandler } from "@orpc/openapi/fetch";
 import { onError } from "@orpc/server";
@@ -36,6 +39,10 @@ export { UsageMeter } from "./usage-meter.ts";
 
 /** Cron expression for the hourly Neon usage monitor (wrangler.jsonc). */
 const NEON_MONITOR_CRON = "30 * * * *";
+
+// Sign-ups and team changes reach Clivly as they commit. Registers two
+// functions only: nothing is built or read until the first write.
+onWrites({ record: reportWrites, waitUntil });
 
 const app = new Hono();
 
